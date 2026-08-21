@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Routine Paragraph Checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Font Awesome for social icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #f0f8ff, #e6f7ff);
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        margin: 20px;
+      }
+      textarea {
+        width: 90%;
+        max-width: 600px;
+        height: 150px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+      }
+      button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #ff6f61;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1em;
+      }
+      button:hover {
+        background: #d84315;
+      }
+      .feedback {
+        margin-top: 20px;
+        text-align: left;
+        max-width: 600px;
+        margin: auto;
+        font-size: 1em;
+      }
+      .feedback p {
+        font-weight: bold;
+      }
+      footer {
+        margin-top: 30px;
+        padding: 20px;
+        background: #222;
+        color: #fff;
+      }
+      .footer-links {
+        margin: 10px 0;
+      }
+      .footer-links a {
+        color: #fff;
+        margin: 0 10px;
+        font-size: 1.5em;
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: #ff6f61;
+      }
+      img#adImage {
+        margin-top: 15px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+      /* Responsive adjustments */
+      @media (max-width: 600px) {
+        textarea {
+          height: 120px;
+        }
+        button {
+          width: 80%;
+        }
+        .footer-links a {
+          font-size: 1.2em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Write a Paragraph About Your Daily Routine</h1>
+    <textarea id="routine" placeholder="Type your routine here..."></textarea
+    ><br />
+    <button onclick="checkRoutine()">Check Paragraph</button>
+    <div id="feedback" class="feedback"></div>
+
+    <footer>
+      <p>Designed by: Josbrevar07.</p>
+      <p>
+        <strong
+          >Ejercicio en línea creado y diseñado en Santiago de Puriscal, San
+          José, Costa Rica.</strong
+        >
+      </p>
+      <p>©2026. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://walink.co/341b8e" target="_blank"
+          ><i class="fab fa-whatsapp"></i
+        ></a>
+        <a href="https://www.instagram.com/josbrevar07/" target="_blank"
+          ><i class="fab fa-instagram"></i
+        ></a>
+        <a href="https://www.facebook.com/josue.brenesvargas" target="_blank"
+          ><i class="fab fa-facebook"></i
+        ></a>
+        <a href="https://www.youtube.com/@josbrevar0773" target="_blank"
+          ><i class="fab fa-youtube"></i
+        ></a>
+      </div>
+      <img id="adImage" src="clases_manejo.jpg" alt="Ad 1" />
+    </footer>
+
+    <script>
+      function checkRoutine() {
+        const text = document.getElementById("routine").value.trim();
+        const feedback = document.getElementById("feedback");
+        feedback.innerHTML = "";
+
+        if (text.length === 0) {
+          feedback.innerHTML =
+            "<p style='color:red'>❌ Please write something!</p>";
+          return;
+        }
+
+        const sentences = text
+          .split(/[.!?]/)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0);
+
+        const routineKeywords = [
+          "wake up",
+          "brush",
+          "eat",
+          "go",
+          "study",
+          "work",
+          "sleep",
+          "play",
+          "take a shower",
+          "listen",
+          "pay attention",
+          "have",
+          "take",
+          "sing",
+          "run",
+          "do exercise",
+          "walk",
+          "read",
+          "see",
+          "watch",
+          "visit",
+          "get up",
+          "lose",
+          "hear",
+          "sit",
+          "charge",
+          "use",
+          "wear",
+          "turn",
+          "dress",
+          "cut",
+        ];
+        let correctCount = 0;
+
+        sentences.forEach((sentence, index) => {
+          let valid = false;
+          for (let word of routineKeywords) {
+            if (sentence.toLowerCase().includes(word)) {
+              valid = true;
+              break;
+            }
+          }
+          if (valid) {
+            feedback.innerHTML += `<p style='color:green'>✅ Sentence ${
+              index + 1
+            }: "${sentence}" looks good!</p>`;
+            correctCount++;
+          } else {
+            feedback.innerHTML += `<p style='color:red'>❌ Sentence ${
+              index + 1
+            }: "${sentence}" does not look like a routine sentence.</p>`;
+          }
+        });
+
+        feedback.innerHTML += `<p><strong>You wrote ${
+          sentences.length
+        } sentences. ${correctCount} look like routines.</strong></p>`;
+      }
+
+      // --- Ad Rotation Logic ---
+      const adImages = [
+        "clases_manejo.jpg",
+        "Espanol.jpg",
+        "impresiones.jpg",
+        "LAL-2.jpg",
+        "curriculo.jpg",
+        "Aprende.jpg",
+        "recuperamos.jpg",
+        "seguridad_vial.jpg",
+        "ejercicios_interactivos.png",
+        "necesita_pagina_web.png",
+        "clases-de-manejo-personalizadas.jpg",
+      ];
+      let adIndex = 0;
+      function rotateAds() {
+        adIndex = (adIndex + 1) % adImages.length;
+        const adImg = document.getElementById("adImage");
+        if (adImg) {
+          adImg.src = adImages[adIndex];
+          adImg.alt = `Ad ${adIndex + 1}`;
+        }
+      }
+      setInterval(rotateAds, 5000);
+    </script>
+  </body>
+</html>
